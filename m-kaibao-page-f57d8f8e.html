@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>开宝体育 · 站点介绍</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f8f6f1;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', sans-serif;
+      color: #2e2b27;
+      line-height: 1.6;
+      padding: 2rem 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* 顶部导航 */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0 1.5rem 0;
+      border-bottom: 1px solid #e2dbd3;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .top-nav .logo {
+      font-weight: 500;
+      font-size: 1.3rem;
+      letter-spacing: 0.02em;
+      color: #3d352e;
+    }
+
+    .top-nav .logo span {
+      background: #d8cfc4;
+      padding: 0 0.3rem;
+      border-radius: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      color: #4f463e;
+      text-decoration: none;
+      padding-bottom: 0.2rem;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .nav-links a:hover {
+      border-bottom-color: #a09083;
+    }
+
+    /* hero 区域 */
+    .hero {
+      margin: 3rem 0 3rem 0;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: #2b2621;
+      line-height: 1.3;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #4e443c;
+      max-width: 72ch;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero .site-link {
+      display: inline-block;
+      font-size: 1rem;
+      background: #e1d7cd;
+      padding: 0.5rem 1.2rem;
+      border-radius: 2px;
+      color: #2c2722;
+      text-decoration: none;
+      border: 1px solid #cbbfb2;
+      transition: background 0.2s;
+    }
+
+    .hero .site-link:hover {
+      background: #d2c5b7;
+    }
+
+    /* 引用提示框 */
+    .callout-box {
+      background-color: #efeae3;
+      border-left: 4px solid #b7a99a;
+      padding: 1.5rem 2rem;
+      margin: 2.5rem 0 3rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .callout-box p {
+      margin-bottom: 0.6rem;
+    }
+
+    .callout-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .callout-box strong {
+      font-weight: 600;
+      color: #2d2721;
+    }
+
+    /* 场景模块 — 三列卡片 */
+    .scenes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+      margin: 3rem 0 2.5rem 0;
+    }
+
+    .scene-card {
+      background: #fcfaf7;
+      border: 1px solid #e3dbd1;
+      border-radius: 8px;
+      padding: 1.8rem 1.5rem 1.8rem 1.5rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+      transition: box-shadow 0.2s;
+    }
+
+    .scene-card:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .scene-card h3 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 0.9rem;
+      color: #332d27;
+      border-bottom: 1px dashed #dad1c6;
+      padding-bottom: 0.4rem;
+    }
+
+    .scene-card p {
+      font-size: 0.97rem;
+      color: #4b423b;
+    }
+
+    .scene-card p + p {
+      margin-top: 0.8rem;
+    }
+
+    /* 常见说明 (FAQ 摘要) */
+    .faq-section {
+      margin: 3rem 0 2rem 0;
+    }
+
+    .faq-section h2 {
+      font-weight: 400;
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+      color: #2b2621;
+    }
+
+    .faq-item {
+      padding: 1rem 0;
+      border-bottom: 1px solid #e2dbd2;
+    }
+
+    .faq-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .faq-question {
+      font-weight: 500;
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+      color: #3b342d;
+    }
+
+    .faq-answer {
+      color: #564c44;
+      font-size: 0.97rem;
+    }
+
+    .faq-answer a {
+      color: #624e3b;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .faq-answer a:hover {
+      color: #362b22;
+    }
+
+    /* 底部 */
+    .footer-note {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #ddd6cc;
+      font-size: 0.9rem;
+      color: #70645a;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .footer-note a {
+      color: #5b4e42;
+      text-decoration: underline;
+    }
+
+    /* 响应式 */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .scenes {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+
+      .top-nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 1.2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 1.2rem;
+      }
+
+      .hero h1 {
+        font-size: 1.6rem;
+      }
+
+      .callout-box {
+        padding: 1rem 1.2rem;
+      }
+
+      .faq-section h2 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部导航 -->
+  <nav class="top-nav">
+    <div class="logo">⛅ <span>介绍页</span> · 轻量导航</div>
+    <div class="nav-links">
+      <a href="#intro">站点介绍</a>
+      <a href="#scenes">场景</a>
+      <a href="#faq">常见说明</a>
+    </div>
+  </nav>
+
+  <!-- hero 区域 -->
+  <div class="hero">
+    <h1>开宝体育 · 可信信息与使用指引</h1>
+    <p>
+      本文围绕 <a href="https://m-kaibao.com" style="color:#2b2621;text-decoration:underline;text-underline-offset:2px;">开宝体育</a> 
+      这一站点，从内容结构、访问方式与常见疑问三个维度提供客观说明。作为面向体育资讯与相关服务的平台，
+      其页面设计注重信息分类和浏览效率。以下介绍基于公开可查的内容，旨在帮助新用户快速了解该站点的定位与特点。
+    </p>
+    <a class="site-link" href="https://m-kaibao.com">开宝体育</a>
+  </div>
+
+  <!-- 引用提示框 -->
+  <div class="callout-box">
+    <p><strong>▎一点说明</strong> 本页不承担任何引导或担保作用，所有信息以 <a href="https://m-kaibao.com">开宝体育</a> 官方页面为准。文中引用部分均来自站点公开内容，不做主观延伸。</p>
+    <p style="margin-top:0.6rem;">—— 若您希望进一步核实，可直接点击上方链接浏览原站。</p>
+  </div>
+
+  <!-- 三个场景模块 (id 用于锚点) -->
+  <div id="scenes" class="scenes">
+    <div class="scene-card">
+      <h3>📋 资讯查阅场景</h3>
+      <p>通过 <a href="https://m-kaibao.com">开宝体育</a> 获取体育动态、赛事预告与数据摘要。</p>
+      <p>页面采用列表与卡片结合的形式，便于按时间或分类筛选内容，适合日常快速浏览。</p>
+    </div>
+    <div class="scene-card">
+      <h3>🧭 服务索引场景</h3>
+      <p>站点内设有导航入口，指向不同功能板块，例如赛事分析、用户帮助等。</p>
+      <p>整体结构以清晰为前提，可依据自身需求在对应模块中查找所需信息。</p>
+    </div>
+    <div class="scene-card">
+      <h3>📌 信息核实场景</h3>
+      <p>若您在其他渠道看到与 <a href="https://m-kaibao.com">开宝体育</a> 相关的内容，建议直接访问原站比对。</p>
+      <p>保持信息来源一致，有助于减少误解，尤其在涉及规则或说明类文本时。</p>
+    </div>
+  </div>
+
+  <!-- 常见说明 (FAQ 摘要) -->
+  <div id="faq" class="faq-section">
+    <h2>常见说明 · 快速参考</h2>
+
+    <div class="faq-item">
+      <div class="faq-question">Q：开宝体育 主要提供哪些内容？</div>
+      <div class="faq-answer">
+        A：站点主要围绕体育资讯、赛事数据及平台服务介绍展开，具体栏目可参考首页导航。所有内容均以实际页面为准。
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">Q：是否需要注册或登录才能浏览？</div>
+      <div class="faq-answer">
+        A：多数资讯板块可直接访问，部分交互或个性化功能可能需要账户。详细信息请留意页面中的提示或帮助文档。
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">Q：如何确认信息的准确性？</div>
+      <div class="faq-answer">
+        A：建议直接以 <a href="https://m-kaibao.com">开宝体育</a> 上发布的版本为准。第三方转载可能存在延迟或改动，引用时请核对原始出处。
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">Q：遇到页面显示异常该如何处理？</div>
+      <div class="faq-answer">
+        A：可尝试刷新或更换浏览器。若问题持续，站点通常提供联系方式或常见问题入口，您可据此反馈。
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部 -->
+  <div class="footer-note">
+    <span>本站为独立的介绍页，与 <a href="https://m-kaibao.com">开宝体育</a> 无直接所属关系</span>
+    <span>内容仅供参考 · 更新于2025年</span>
+  </div>
+
+</body>
+</html>
